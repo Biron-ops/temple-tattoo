@@ -15,8 +15,21 @@
   $$("[data-ano]").forEach((el) => (el.textContent = new Date().getFullYear()));
 
   /* ── Videos ─────────────────────────────────────────────────────────── */
-  const central = $(".hero-central");
-  if (central) central.src = celular ? central.dataset.cel : central.dataset.desk;
+  $$(".hero video[data-desk]").forEach((v) => (v.src = celular ? v.dataset.cel : v.dataset.desk));
+
+  /* ── Menú celular ───────────────────────────────────────────────────── */
+  const btnMenu = $(".nav-menu"), menu = $("#menu");
+  const ponerMenu = (abrir) => {
+    document.body.classList.toggle("menu-abierto", abrir);
+    btnMenu.setAttribute("aria-expanded", String(abrir));
+    btnMenu.setAttribute("aria-label", abrir ? "Cerrar menú" : "Abrir menú");
+    menu.setAttribute("aria-hidden", String(!abrir));
+  };
+  if (btnMenu && menu) {
+    btnMenu.addEventListener("click", () => ponerMenu(!document.body.classList.contains("menu-abierto")));
+    $$("a", menu).forEach((a) => a.addEventListener("click", () => ponerMenu(false)));
+    addEventListener("keydown", (e) => { if (e.key === "Escape") ponerMenu(false); });
+  }
 
   const obras = $$(".obra[data-v]");
   obras.forEach((o) => {
@@ -304,8 +317,9 @@
   const totalObras = obras.length;
   $(".obras-total").textContent = String(totalObras).padStart(2, "0");
   const setActual = (p) => (actual.textContent = String(Math.min(totalObras, Math.floor(p * totalObras) + 1)).padStart(2, "0"));
+  ScrollTrigger.config({ ignoreMobileResize: true });
   ScrollTrigger.matchMedia({
-    "(min-width: 901px)": () => {
+    "all": () => {
       const dist = () => track.scrollWidth - innerWidth;
       gsap.to(track, {
         x: () => -dist(), ease: "none",
@@ -315,11 +329,6 @@
         },
       });
       gsap.from(".obra", { y: 120, opacity: 0, duration: 1.4, ease: "expo.out", stagger: .07, scrollTrigger: { trigger: ".obras", start: "top 70%" } });
-    },
-    "(max-width: 900px)": () => {
-      const onS = () => setActual(track.scrollLeft / Math.max(1, track.scrollWidth - track.clientWidth));
-      track.addEventListener("scroll", onS, { passive: true });
-      return () => track.removeEventListener("scroll", onS);
     },
   });
 

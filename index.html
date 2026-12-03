@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="estilo.css?v=8">
+  <link rel="stylesheet" href="estilo.css?v=9">
 </head>
 <body class="cargando">
 
@@ -41,16 +41,31 @@
     <a href="#reservas">Reservas</a>
   </nav>
   <a class="nav-cta dm" href="#" target="_blank" rel="noopener" data-cursor="DM">Reservá tu turno <i>↗</i></a>
+  <button class="nav-menu" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú"><i></i><i></i></button>
 </header>
+
+<div class="menu" id="menu" aria-hidden="true">
+  <nav aria-label="Menú">
+    <a href="#trabajos"><span>01</span>Trabajos</a>
+    <a href="#artista"><span>02</span>Artista</a>
+    <a href="#estilos"><span>03</span>Estilos</a>
+    <a href="#proceso"><span>04</span>Proceso</a>
+    <a href="#reservas"><span>05</span>Reservas</a>
+  </nav>
+  <div class="menu-pie">
+    <a class="boton dm" href="#" target="_blank" rel="noopener"><span>Reservá por Instagram</span><i>↗</i></a>
+    <p>Temple Tattoo Studio · Mar del Plata</p>
+  </div>
+</div>
 
 <main>
 
   <!-- HÉROE -->
   <section class="hero" id="inicio">
     <div class="hero-cols">
-      <figure class="col c1"><video class="auto" muted loop playsinline autoplay preload="auto" poster="assets/v2/h-1597.webp" src="assets/v2/h-1597.mp4"></video></figure>
+      <figure class="col c1"><video class="auto" muted loop playsinline autoplay preload="auto" poster="assets/v2/h-1597.webp" data-desk="assets/v2/h-1597.mp4" data-cel="assets/v2/h-1597-m.mp4"></video></figure>
       <figure class="col c2"><video class="auto hero-central" muted loop playsinline autoplay preload="auto" poster="assets/v2/h-leon.webp" data-desk="assets/v2/h-leon.mp4" data-cel="assets/v2/h-leon-m.mp4"></video></figure>
-      <figure class="col c3"><video class="auto" muted loop playsinline autoplay preload="auto" poster="assets/v2/h-neon.webp" src="assets/v2/h-neon.mp4"></video></figure>
+      <figure class="col c3"><video class="auto" muted loop playsinline autoplay preload="auto" poster="assets/v2/h-neon.webp" data-desk="assets/v2/h-neon.mp4" data-cel="assets/v2/h-neon-m.mp4"></video></figure>
     </div>
     <div class="hero-sombra" aria-hidden="true"></div>
 
@@ -294,7 +309,7 @@
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="config.js?v=8"></script>
-<script src="app.js?v=8"></script>
+<script src="config.js?v=9"></script>
+<script src="app.js?v=9"></script>
 </body>
 </html>

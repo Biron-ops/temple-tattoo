@@ -287,18 +287,16 @@ h2 em { color: var(--gris); }
   .nav { padding-block: 16px; }
   .nav-links { display: none; }
   .nav-cta { font-size: 11px; }
-  .hero-cols { grid-template-columns: 1fr; }
-  .c1, .c3 { display: none; }
-  .hero-meta { top: auto; bottom: calc(22vw + 26px); grid-template-columns: 1fr 1fr; row-gap: 20px; font-size: 10.5px; letter-spacing: .16em; }
-  .hero-frase { grid-column: 1 / -1; grid-row: 1; text-align: left; font-size: 40px; }
+  .hero-cols { grid-template-columns: 1fr 1.15fr 1fr; gap: 4px; }
+  .hero-meta { top: auto; bottom: calc(22vw + 30px); grid-template-columns: 1fr 1fr; row-gap: 18px; font-size: 9.5px; letter-spacing: .16em; }
+  .hero-frase { grid-column: 1 / -1; grid-row: 1; text-align: center; font-size: 38px; text-shadow: 0 4px 24px rgba(0,0,0,.6); }
   .wordmark { font-size: 21vw; }
   .manifiesto { padding-top: 90px; }
   .manif-texto { margin-top: 28px; }
-  .obras-pin { height: auto; padding: 30px 0 0; }
-  .obras-track { width: auto; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: 6px; scroll-padding: 0 var(--pad); }
-  .obras-track::-webkit-scrollbar { display: none; }
-  .obra { width: 70vw; min-width: 0; scroll-snap-align: start; }
-  .obras-barra { display: none; }
+  .obras-pin { padding: 74px 0 22px; }
+  .obras-cab h2 { font-size: 44px; }
+  .obra { width: min(64vw, 40vh); min-width: 0; }
+  .obra-info h3 { font-size: 21px; }
   .cinta-in { font-size: 44px; gap: 26px; }
   .artista { grid-template-columns: 1fr; }
   .art-media figcaption { font-size: 9.5px; padding: 50px 14px 14px; }
@@ -342,8 +340,8 @@ h2 em { color: var(--gris); }
 .boton:hover i { transform: translate(4px, -4px); }
 @media (max-width: 900px) {
   .muro { height: 110vh; min-height: 640px; }
-  .muro-cols { grid-template-columns: repeat(3, 1fr); inset: -10% -20%; }
-  .m4, .m5 { display: none; }
+  .muro-cols { inset: -12% -45%; gap: 8px; }
+  .muro-col { gap: 8px; }
   .nav-marca span { display: none; }
 }
 
@@ -401,3 +399,30 @@ h2 em { color: var(--gris); }
   .opciones.cuatro { grid-template-columns: 1fr 1fr; }
   .op span { padding: 16px; }
 }
+
+/* ── Menú celular ────────────────────────────────────── */
+.nav-menu { display: none; width: 44px; height: 44px; margin-left: 14px; position: relative; flex: none; }
+.nav-menu i { position: absolute; left: 11px; right: 11px; height: 1.5px; background: var(--hueso); transition: transform .6s var(--ease), top .6s var(--ease); }
+.nav-menu i:first-child { top: 18px; }
+.nav-menu i:last-child { top: 25px; }
+.menu-abierto .nav-menu i:first-child { top: 21.5px; transform: rotate(45deg); }
+.menu-abierto .nav-menu i:last-child { top: 21.5px; transform: rotate(-45deg); }
+.menu { position: fixed; inset: 0; z-index: 195; background: var(--negro); display: flex; flex-direction: column; justify-content: space-between; padding: 110px var(--pad) 40px; clip-path: inset(0 0 100% 0); transition: clip-path .9s var(--ease); visibility: hidden; }
+.menu-abierto .menu { clip-path: inset(0 0 0 0); visibility: visible; }
+.menu nav { display: flex; flex-direction: column; }
+.menu nav a { display: flex; align-items: baseline; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--linea); font: 400 46px/1 var(--serif); transform: translateY(30px); opacity: 0; transition: transform .8s var(--ease), opacity .6s; }
+.menu nav a span { font: 500 11px/1 var(--sans); letter-spacing: .14em; color: var(--gris); }
+.menu-abierto .menu nav a { transform: none; opacity: 1; }
+.menu-abierto .menu nav a:nth-child(2) { transition-delay: .05s; }
+.menu-abierto .menu nav a:nth-child(3) { transition-delay: .1s; }
+.menu-abierto .menu nav a:nth-child(4) { transition-delay: .15s; }
+.menu-abierto .menu nav a:nth-child(5) { transition-delay: .2s; }
+.menu-pie { display: flex; flex-direction: column; gap: 22px; align-items: flex-start; }
+.menu-pie p { font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--gris); }
+.menu-abierto { overflow: hidden; }
+.menu-abierto .nav { background: transparent; border-color: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; transform: none; }
+@media (max-width: 900px) {
+  .nav-menu { display: block; }
+  .nav-cta { margin-left: auto; }
+}
+@media (min-width: 901px) { .menu { display: none; } }
