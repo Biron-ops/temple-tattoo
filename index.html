@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="estilo.css?v=5">
+  <link rel="stylesheet" href="estilo.css?v=8">
 </head>
 <body class="cargando">
 
@@ -30,13 +30,15 @@
 
 <header class="nav">
   <a class="nav-marca" href="#inicio" aria-label="Temple Tattoo Studio, inicio">
-    <img src="assets/logo-256.png" alt="" width="38" height="38">
+    <img src="assets/logo-256.png" alt="" width="40" height="40">
+    <span>Temple<small>Tattoo Studio</small></span>
   </a>
   <nav class="nav-links" aria-label="Secciones">
     <a href="#trabajos">Trabajos</a>
     <a href="#artista">Artista</a>
     <a href="#estilos">Estilos</a>
     <a href="#proceso">Proceso</a>
+    <a href="#reservas">Reservas</a>
   </nav>
   <a class="nav-cta dm" href="#" target="_blank" rel="noopener" data-cursor="DM">Reservá tu turno <i>↗</i></a>
 </header>
@@ -46,7 +48,7 @@
   <!-- HÉROE -->
   <section class="hero" id="inicio">
     <div class="hero-cols">
-      <figure class="col c1"><video class="auto" muted loop playsinline autoplay preload="auto" poster="assets/v2/h-anciano.webp" src="assets/v2/h-anciano.mp4"></video></figure>
+      <figure class="col c1"><video class="auto" muted loop playsinline autoplay preload="auto" poster="assets/v2/h-1597.webp" src="assets/v2/h-1597.mp4"></video></figure>
       <figure class="col c2"><video class="auto hero-central" muted loop playsinline autoplay preload="auto" poster="assets/v2/h-leon.webp" data-desk="assets/v2/h-leon.mp4" data-cel="assets/v2/h-leon-m.mp4"></video></figure>
       <figure class="col c3"><video class="auto" muted loop playsinline autoplay preload="auto" poster="assets/v2/h-neon.webp" src="assets/v2/h-neon.mp4"></video></figure>
     </div>
@@ -61,28 +63,11 @@
     <h1 class="wordmark" aria-label="Temple"><span>T</span><span>E</span><span>M</span><span>P</span><span>L</span><span>E</span></h1>
   </section>
 
-  <!-- 01 MANIFIESTO -->
-  <section class="manifiesto">
-    <p class="label"><span>(01)</span> Manifiesto</p>
-    <p class="manif-texto split">
-      Donde las ideas
-      <span class="pill"><video class="auto" muted loop playsinline preload="none" data-src="assets/v2/p-tintas.mp4"></video></span>
-      se convierten en <em>tinta.</em> Retratos, mangas completas
-      <span class="pill"><video class="auto" muted loop playsinline preload="none" data-src="assets/v2/p-h-leon.mp4"></video></span>
-      y cover-ups hechos a mano por Ivan Ortiz
-      <span class="pill"><video class="auto" muted loop playsinline preload="none" data-src="assets/v2/p-stencil.mp4"></video></span>
-      en Mar del Plata.
-    </p>
-    <div class="manif-pie">
-      <span>Realismo</span><span>Negro y gris</span><span>Color</span><span>Cover-up</span>
-    </div>
-  </section>
-
-  <!-- 02 TRABAJOS -->
+  <!-- 01 TRABAJOS -->
   <section class="obras" id="trabajos">
     <div class="obras-pin">
       <div class="obras-cab">
-        <p class="label"><span>(02)</span> Trabajos seleccionados</p>
+        <p class="label"><span>(01)</span> Trabajos seleccionados</p>
         <h2>Piel <em>trabajada</em></h2>
         <p class="obras-cont"><b class="obras-actual">01</b> / <span class="obras-total">15</span></p>
       </div>
@@ -118,24 +103,26 @@
     </div>
   </div>
 
-  <!-- 03 ARTISTA -->
+  <!-- 02 ARTISTA -->
   <section class="artista" id="artista">
-    <figure class="art-media"><video class="auto" muted loop playsinline preload="none" poster="assets/v2/ivan.webp" data-src="assets/v2/ivan.mp4"></video></figure>
+    <figure class="art-media">
+      <video class="auto" muted loop playsinline preload="none" poster="assets/v2/ivan.webp" data-src="assets/v2/ivan.mp4"></video>
+      <figcaption><span>Ivan Ortiz</span><span>En sesión · Temple, Mar del Plata</span></figcaption>
+    </figure>
     <div class="art-txt">
-      <p class="label"><span>(03)</span> El artista</p>
+      <p class="label"><span>(02)</span> El artista</p>
       <h2>Ivan <em>Ortiz</em></h2>
       <p class="art-lead">Temple es su estudio en Mar del Plata. Trabaja el realismo en negro y gris y en color, con piezas grandes que se diseñan para la zona del cuerpo donde van a vivir.</p>
       <p>Cada pieza arranca en una conversación: qué querés contar, dónde, qué tamaño. Después viene el dibujo, el stencil y recién ahí la máquina.</p>
       <blockquote>«Lo real está plasmado en tu piel.»</blockquote>
       <a class="link-flecha" href="#" target="_blank" rel="noopener" data-ig="artista" data-cursor="IG">@ivanortiz.art <i>↗</i></a>
     </div>
-    <figure class="art-mini"><video class="auto" muted loop playsinline preload="none" poster="assets/v2/tintas.webp" data-src="assets/v2/tintas.mp4"></video></figure>
   </section>
 
-  <!-- 04 ESTILOS -->
+  <!-- 03 ESTILOS -->
   <section class="estilos" id="estilos">
     <div class="est-cab">
-      <p class="label"><span>(04)</span> Estilos</p>
+      <p class="label"><span>(03)</span> Estilos</p>
       <h2>Cómo se trabaja <em>la tinta</em></h2>
     </div>
     <div class="acordeon">
@@ -154,11 +141,17 @@
     </div>
   </section>
 
-  <!-- 05 PROCESO -->
+  <!-- 04 PROCESO -->
   <section class="proceso" id="proceso">
-    <div class="proc-media"><video class="auto" muted loop playsinline preload="none" poster="assets/v2/stencil.webp" data-src="assets/v2/stencil.mp4"></video></div>
+    <div class="proc-media">
+      <video class="proc-vid" muted loop playsinline preload="none" poster="assets/v2/proceso.webp" data-src="assets/v2/proceso.mp4"></video>
+      <button class="sonido" type="button" aria-pressed="false" aria-label="Activar sonido">
+        <span class="sonido-barras" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="sonido-txt">Activar sonido</span>
+      </button>
+    </div>
     <div class="proc-lista">
-      <p class="label"><span>(05)</span> Proceso</p>
+      <p class="label"><span>(04)</span> Proceso</p>
       <h2>De la idea<br>a la <em>tinta</em></h2>
       <div class="paso"><span>01</span><div><h3>Escribinos por privado</h3><p>Contanos la idea, la zona del cuerpo y el tamaño aproximado. Si tenés referencias, mandalas.</p></div></div>
       <div class="paso"><span>02</span><div><h3>Diseño</h3><p>Se dibuja tu pieza para esa zona y esa idea, no una plantilla copiada.</p></div></div>
@@ -177,9 +170,27 @@
     </div>
   </section>
 
-  <!-- 06 CONTACTO -->
+  <!-- MURO + CIERRE -->
+  <section class="muro" aria-label="Reservá tu turno">
+    <div class="muro-cols" aria-hidden="true">
+      <div class="muro-col m1"><video class="auto" muted loop playsinline preload="none" poster="assets/muro/leon.webp" data-src="assets/muro/leon.mp4"></video><video class="auto" muted loop playsinline preload="none" poster="assets/muro/anciano.webp" data-src="assets/muro/anciano.mp4"></video><video class="auto" muted loop playsinline preload="none" poster="assets/muro/neon.webp" data-src="assets/muro/neon.mp4"></video><video class="auto" muted loop playsinline preload="none" poster="assets/muro/leon.webp" data-src="assets/muro/leon.mp4"></video><video class="auto" muted loop playsinline preload="none" poster="assets/muro/anciano.webp" data-src="assets/muro/anciano.mp4"></video></div>
+      <div class="muro-col m2"><video class="auto" muted loop playsinline preload="none" poster="assets/muro/mujer-manga.webp" data-src="assets/muro/mujer-manga.mp4"></video><video class="auto" muted loop playsinline preload="none" poster="assets/muro/jesus.webp" data-src="assets/muro/jesus.mp4"></video><video class="auto" muted loop playsinline preload="none" poster="assets/muro/freddy.webp" data-src="assets/muro/freddy.mp4"></video><video class="auto" muted loop playsinline preload="none" poster="assets/muro/mujer-manga.webp" data-src="assets/muro/mujer-manga.mp4"></video><video class="auto" muted loop playsinline preload="none" poster="assets/muro/jesus.webp" data-src="assets/muro/jesus.mp4"></video></div>
+      <div class="muro-col m3"><video class="auto" muted loop playsinline preload="none" poster="assets/muro/vibora.webp" data-src="assets/muro/vibora.mp4"></video><video class="auto" muted loop playsinline preload="none" poster="assets/muro/cover-up.webp" data-src="assets/muro/cover-up.mp4"></video><video class="auto" muted loop playsinline preload="none" poster="assets/muro/messi.webp" data-src="assets/muro/messi.mp4"></video><video class="auto" muted loop playsinline preload="none" poster="assets/muro/vibora.webp" data-src="assets/muro/vibora.mp4"></video><video class="auto" muted loop playsinline preload="none" poster="assets/muro/cover-up.webp" data-src="assets/muro/cover-up.mp4"></video></div>
+      <div class="muro-col m4"><video class="auto" muted loop playsinline preload="none" poster="assets/muro/retrato-flores.webp" data-src="assets/muro/retrato-flores.mp4"></video><video class="auto" muted loop playsinline preload="none" poster="assets/muro/craneo-fuego.webp" data-src="assets/muro/craneo-fuego.mp4"></video><video class="auto" muted loop playsinline preload="none" poster="assets/muro/jefe.webp" data-src="assets/muro/jefe.mp4"></video><video class="auto" muted loop playsinline preload="none" poster="assets/muro/retrato-flores.webp" data-src="assets/muro/retrato-flores.mp4"></video><video class="auto" muted loop playsinline preload="none" poster="assets/muro/craneo-fuego.webp" data-src="assets/muro/craneo-fuego.mp4"></video></div>
+      <div class="muro-col m5"><video class="auto" muted loop playsinline preload="none" poster="assets/muro/rosa.webp" data-src="assets/muro/rosa.mp4"></video><video class="auto" muted loop playsinline preload="none" poster="assets/muro/mujer-hombro.webp" data-src="assets/muro/mujer-hombro.mp4"></video><video class="auto" muted loop playsinline preload="none" poster="assets/muro/guerrero.webp" data-src="assets/muro/guerrero.mp4"></video><video class="auto" muted loop playsinline preload="none" poster="assets/muro/rosa.webp" data-src="assets/muro/rosa.mp4"></video><video class="auto" muted loop playsinline preload="none" poster="assets/muro/mujer-hombro.webp" data-src="assets/muro/mujer-hombro.mp4"></video></div>
+    </div>
+    <div class="muro-velo" aria-hidden="true"></div>
+    <div class="muro-txt">
+      <img src="assets/logo-256.png" alt="" width="88" height="88" loading="lazy">
+      <h2>Tu próxima<br><em>pieza.</em></h2>
+      <p>Contanos tu idea por mensaje privado. Te respondemos con disponibilidad y te pasamos la dirección del estudio.</p>
+      <a class="boton dm" href="#" target="_blank" rel="noopener" data-cursor="DM"><span>Reservá por Instagram</span><i>↗</i></a>
+    </div>
+  </section>
+
+  <!-- 05 CONTACTO -->
   <section class="contacto" id="contacto">
-    <p class="label"><span>(06)</span> Contacto</p>
+    <p class="label"><span>(05)</span> Contacto</p>
     <a class="contacto-link dm" href="#" target="_blank" rel="noopener" data-cursor="DM">
       <span class="contacto-pal">Escribinos</span>
       <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M20 80 80 20M34 20h46v46" fill="none" stroke="currentColor" stroke-width="6"/></svg>
@@ -189,6 +200,77 @@
       <div><h4>Turnos</h4><p>Por DM de Instagram, con tu idea, la zona y el tamaño.</p></div>
       <div><h4>Instagram</h4><p><a href="#" target="_blank" rel="noopener" data-ig="perfil">@templetattoo.estudio</a><br><a href="#" target="_blank" rel="noopener" data-ig="artista">@ivanortiz.art</a></p></div>
     </div>
+  </section>
+
+  <!-- 06 RESERVAS -->
+  <section class="reservas" id="reservas">
+    <div class="res-intro">
+      <p class="label"><span>(06)</span> Reservas</p>
+      <h2>Contanos sobre tu <em>próximo tattoo</em></h2>
+      <p class="res-lead">Completá estos datos y armamos tu mensaje. Al tocar el botón se copia solo y se abre el chat de Instagram de Temple: pegalo, mandalo y adjuntá ahí las fotos de referencia que tengas.</p>
+    </div>
+
+    <form class="res-form" novalidate>
+      <fieldset class="campo" data-req>
+        <legend><b>1</b> ¿Cómo te llamás?</legend>
+        <input type="text" name="nombre" placeholder="Tu nombre" autocomplete="given-name" maxlength="60">
+      </fieldset>
+
+      <fieldset class="campo" data-req>
+        <legend><b>2</b> ¿En cuánto tiempo querés tatuarte?</legend>
+        <div class="opciones tres">
+          <label class="op"><input type="radio" name="cuando" value="Lo más pronto posible"><span><strong>Lo más pronto</strong><small>Quiero el próximo turno libre</small></span></label>
+          <label class="op"><input type="radio" name="cuando" value="Sin apuro, cuando haya lugar"><span><strong>Tengo tiempo</strong><small>Sin apuro, cuando haya lugar</small></span></label>
+          <label class="op"><input type="radio" name="cuando" value="Quiero coordinar la fecha"><span><strong>Quiero hablar la fecha</strong><small>Coordinamos juntos</small></span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="campo" data-req>
+        <legend><b>3</b> ¿De qué tamaño?</legend>
+        <div class="opciones cuatro">
+          <label class="op centro"><input type="radio" name="tamano" value="Pequeño (hasta 7 cm)"><span><strong>Pequeño</strong><small>hasta 7 cm</small></span></label>
+          <label class="op centro"><input type="radio" name="tamano" value="Mediano (7 a 15 cm)"><span><strong>Mediano</strong><small>7 a 15 cm</small></span></label>
+          <label class="op centro"><input type="radio" name="tamano" value="Grande (más de 15 cm)"><span><strong>Grande</strong><small>más de 15 cm</small></span></label>
+          <label class="op centro"><input type="radio" name="tamano" value="Proyecto (manga / espalda)"><span><strong>Proyecto</strong><small>manga / espalda</small></span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="campo" data-req>
+        <legend><b>4</b> ¿En qué parte del cuerpo?</legend>
+        <div class="chips">
+          <label><input type="radio" name="zona" value="Brazo"><span>Brazo</span></label>
+          <label><input type="radio" name="zona" value="Antebrazo"><span>Antebrazo</span></label>
+          <label><input type="radio" name="zona" value="Mano"><span>Mano</span></label>
+          <label><input type="radio" name="zona" value="Hombro"><span>Hombro</span></label>
+          <label><input type="radio" name="zona" value="Pecho"><span>Pecho</span></label>
+          <label><input type="radio" name="zona" value="Espalda"><span>Espalda</span></label>
+          <label><input type="radio" name="zona" value="Costillas"><span>Costillas</span></label>
+          <label><input type="radio" name="zona" value="Pierna"><span>Pierna</span></label>
+          <label><input type="radio" name="zona" value="Muslo"><span>Muslo</span></label>
+          <label><input type="radio" name="zona" value="Cuello"><span>Cuello</span></label>
+          <label><input type="radio" name="zona" value="Otra"><span>Otra</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="campo">
+        <legend><b>5</b> Contanos tu idea <i>(opcional)</i></legend>
+        <textarea name="idea" rows="4" maxlength="800" placeholder="Ej: un león realista con una rosa, en negro y gris"></textarea>
+      </fieldset>
+
+      <p class="res-nota"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3 7.2 5H4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3.2L15 3H9zm3 14a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z"/></svg><span><b>Fotos de referencia:</b> se adjuntan en el chat de Instagram, después de pegar y enviar tu mensaje.</span></p>
+
+      <p class="res-error" role="alert" hidden>Completá los pasos marcados para armar tu mensaje.</p>
+
+      <button type="submit" class="res-enviar">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.2.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 4.7a5.1 5.1 0 1 0 0 10.2 5.1 5.1 0 0 0 0-10.2zm0 8.4a3.3 3.3 0 1 1 0-6.6 3.3 3.3 0 0 1 0 6.6zm5.3-9.8a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4z"/></svg>
+        <span>Copiar mensaje y abrir Instagram</span>
+      </button>
+
+      <div class="res-listo" hidden>
+        <p><b>Mensaje copiado.</b> Pegalo en el chat de @templetattoo.estudio y enviá tus fotos. Si no se copió, seleccionalo desde acá:</p>
+        <textarea readonly rows="7"></textarea>
+      </div>
+    </form>
   </section>
 
 </main>
@@ -212,7 +294,7 @@
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="config.js?v=5"></script>
-<script src="app.js?v=5"></script>
+<script src="config.js?v=8"></script>
+<script src="app.js?v=8"></script>
 </body>
 </html>

@@ -89,6 +89,99 @@
     $$("[data-cursor]").forEach((a) => { a.addEventListener("mouseenter", () => grande(a.dataset.cursor)); a.addEventListener("mouseleave", chico); });
   }
 
+  /* ── Proceso: video con música (arranca con sonido si el navegador lo permite) ── */
+  const pv = $(".proc-vid"), sb = $(".sonido");
+  if (pv && sb) {
+    let silenciadoPorUsuario = false, visible = false;
+    const pintar = () => {
+      const on = !pv.muted;
+      sb.classList.toggle("on", on);
+      sb.setAttribute("aria-pressed", String(on));
+      sb.setAttribute("aria-label", on ? "Silenciar" : "Activar sonido");
+      $(".sonido-txt", sb).textContent = on ? "Sonido on" : "Activar sonido";
+    };
+    const conSonido = () => {
+      if (silenciadoPorUsuario || !visible) return;
+      pv.muted = false;
+      pv.play().then(pintar).catch(() => { pv.muted = true; pv.play().catch(() => {}); pintar(); });
+    };
+    new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting;
+      if (visible) {
+        if (!pv.getAttribute("src")) pv.src = pv.dataset.src;
+        conSonido();
+        if (pv.paused) pv.play().catch(() => {});
+      } else if (!pv.paused) pv.pause();
+    }, { threshold: 0.35 }).observe(pv);
+    // si el navegador lo bloqueó, el primer toque/clic en la página lo activa
+    const primerGesto = (e) => { if (!(e.target.closest && e.target.closest(".sonido"))) conSonido(); };
+    ["pointerdown", "keydown", "touchend"].forEach((t) => addEventListener(t, primerGesto, { passive: true }));
+    sb.addEventListener("click", (e) => {
+      e.stopPropagation();
+      pv.muted = !pv.muted;
+      silenciadoPorUsuario = pv.muted;
+      if (pv.paused) pv.play().catch(() => {});
+      pintar();
+    });
+    pv.addEventListener("volumechange", pintar);
+    pintar();
+  }
+
+  /* ── Reservas: arma el mensaje, lo copia y abre el chat de Instagram ── */
+  const form = $(".res-form");
+  if (form) {
+    const campos = $$(".campo", form);
+    const valor = (n) => {
+      const el = form.elements[n];
+      return el ? (el.value || "").trim() : "";
+    };
+    const revisar = (c) => {
+      const lleno = $$("input, textarea", c).some((i) => (i.type === "radio" ? i.checked : i.value.trim()));
+      c.classList.toggle("ok", lleno);
+      if (lleno) c.classList.remove("falta");
+      return lleno || !c.hasAttribute("data-req");
+    };
+    const alCambiar = (e) => { const c = e.target.closest(".campo"); if (c) revisar(c); };
+    form.addEventListener("input", alCambiar);
+    form.addEventListener("change", alCambiar);
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const faltan = campos.filter((c) => !revisar(c));
+      faltan.forEach((c) => c.classList.add("falta"));
+      $(".res-error", form).hidden = !faltan.length;
+      if (faltan.length) { faltan[0].scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+      const idea = valor("idea");
+      const msg = [
+        `Hola Temple! Soy ${valor("nombre")} y quiero reservar un tattoo.`,
+        `• Cuándo: ${valor("cuando")}`,
+        `• Tamaño: ${valor("tamano")}`,
+        `• Zona: ${valor("zona")}`,
+        idea ? `• Idea: ${idea}` : "",
+        "Te mando las fotos de referencia por acá.",
+      ].filter(Boolean).join("\n");
+      const caja = $(".res-listo", form), area = $("textarea", caja);
+      area.value = msg;
+      caja.hidden = false;
+      let copiado = false;
+      try { await navigator.clipboard.writeText(msg); copiado = true; }
+      catch (_) { area.select(); try { copiado = document.execCommand("copy"); } catch (__) { /* sin copia */ } }
+      $("p b", caja).textContent = copiado ? "Mensaje copiado." : "Copiá este mensaje.";
+      window.open(`https://ig.me/m/${ig.usuario}`, "_blank", "noopener");
+    });
+  }
+
+  /* ── Navegación: fondo al bajar, se esconde al bajar y vuelve al subir ─ */
+  const nav = $(".nav");
+  let ultimoY = scrollY;
+  const atualizarNav = () => {
+    const y = scrollY;
+    nav.classList.toggle("solida", y > innerHeight * 0.85);
+    if (Math.abs(y - ultimoY) < 6) return;
+    nav.classList.toggle("oculta", y > innerHeight && y > ultimoY);
+    ultimoY = y;
+  };
+  addEventListener("scroll", atualizarNav, { passive: true });
+
   /* ── Botón flotante ─────────────────────────────────────────────────── */
   const flota = $(".flota"), contacto = $("#contacto");
   let contactoVisto = false;
@@ -194,7 +287,7 @@
   gsap.to(".hero-meta", { opacity: 0, y: -60, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "45% top", scrub: true } });
 
   /* ── Manifiesto ─────────────────────────────────────────────────────── */
-  gsap.to(palavras, {
+  if (manif) gsap.to(palavras, {
     opacity: 1, stagger: 0.12, ease: "none",
     scrollTrigger: { trigger: manif, start: "top 78%", end: "bottom 50%", scrub: true },
   });
@@ -233,7 +326,12 @@
   /* ── Artista ────────────────────────────────────────────────────────── */
   gsap.fromTo(".art-media", { clipPath: "inset(18% 12% 18% 12%)" }, { clipPath: "inset(0% 0% 0% 0%)", ease: "none", scrollTrigger: { trigger: ".artista", start: "top 85%", end: "top 20%", scrub: true } });
   gsap.fromTo(".art-media video", { yPercent: -6 }, { yPercent: 6, ease: "none", scrollTrigger: { trigger: ".artista", start: "top bottom", end: "bottom top", scrub: true } });
-  gsap.fromTo(".art-mini", { yPercent: 40 }, { yPercent: -40, ease: "none", scrollTrigger: { trigger: ".artista", start: "top bottom", end: "bottom top", scrub: true } });
+
+  /* ── Muro: columnas en direcciones opuestas ─────────────────────────── */
+  [["m1", -14], ["m2", 10], ["m3", -20], ["m4", 12], ["m5", -10]].forEach(([c, y]) => {
+    gsap.fromTo("." + c, { yPercent: -y }, { yPercent: y, ease: "none", scrollTrigger: { trigger: ".muro", start: "top bottom", end: "bottom top", scrub: true } });
+  });
+  gsap.from(".muro-txt > *", { y: 60, opacity: 0, duration: 1.3, ease: "expo.out", stagger: .1, scrollTrigger: { trigger: ".muro", start: "top 45%" } });
 
   /* ── Proceso ────────────────────────────────────────────────────────── */
   gsap.fromTo(".proc-media", { clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0 0 0% 0)", duration: 1.6, ease: "expo.inOut", scrollTrigger: { trigger: ".proceso", start: "top 75%" } });
