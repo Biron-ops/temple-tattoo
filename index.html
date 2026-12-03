@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Temple Tattoo Studio · Mar del Plata</title>
   <meta name="description" content="Temple Tattoo Studio, el estudio de Ivan Ortiz en Mar del Plata. Realismo en negro y gris, color y cover-up. Turnos y dirección por mensaje privado de Instagram.">
-  <meta name="theme-color" content="#09090a">
+  <meta name="theme-color" content="#060606">
   <meta property="og:title" content="Temple Tattoo Studio · Mar del Plata">
   <meta property="og:description" content="Tu historia, en tu piel. Realismo en negro y gris y color, por Ivan Ortiz.">
   <meta property="og:image" content="assets/og.jpg">
@@ -14,205 +14,205 @@
   <link rel="apple-touch-icon" href="assets/logo-256.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;700&family=Cormorant+Garamond:ital,wght@1,500&family=Manrope:wght@400;500;600&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="assets/frames/desktop/f_0001.webp" media="(min-width: 761px)">
-  <link rel="preload" as="image" href="assets/frames/mobile/f_0001.webp" media="(max-width: 760px)">
-  <link rel="stylesheet" href="estilo.css?v=2">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilo.css?v=5">
 </head>
-<body>
+<body class="cargando">
 
-<header class="topo">
-  <a class="marca" href="#inicio" aria-label="Temple Tattoo Studio, inicio">
-    <img src="assets/logo-256.png" alt="" width="40" height="40">
-    <span>Temple</span>
+<!-- Pantalla de carga -->
+<div class="loader" aria-hidden="true">
+  <img class="loader-logo" src="assets/logo-256.png" alt="">
+  <div class="loader-pie"><span>Temple Tattoo Studio</span><span class="loader-num">000</span></div>
+  <i class="loader-barra"></i>
+</div>
+
+<div class="cursor" aria-hidden="true"><span class="cursor-txt"></span></div>
+
+<header class="nav">
+  <a class="nav-marca" href="#inicio" aria-label="Temple Tattoo Studio, inicio">
+    <img src="assets/logo-256.png" alt="" width="38" height="38">
   </a>
-  <nav class="menu" aria-label="Secciones">
-    <a href="#estudio">Estudio</a>
+  <nav class="nav-links" aria-label="Secciones">
     <a href="#trabajos">Trabajos</a>
+    <a href="#artista">Artista</a>
     <a href="#estilos">Estilos</a>
     <a href="#proceso">Proceso</a>
-    <a href="#contacto">Contacto</a>
   </nav>
-  <a class="btn btn--chico dm" href="#" target="_blank" rel="noopener">Pedí tu turno</a>
+  <a class="nav-cta dm" href="#" target="_blank" rel="noopener" data-cursor="DM">Reservá tu turno <i>↗</i></a>
 </header>
 
 <main>
 
-  <!-- Apertura: la manga se recorre con el scroll -->
-  <section class="cine" id="inicio" aria-label="Presentación">
-    <div class="cine-fijo">
-      <canvas class="cine-canvas" aria-hidden="true"></canvas>
-      <div class="cine-velo" aria-hidden="true"></div>
+  <!-- HÉROE -->
+  <section class="hero" id="inicio">
+    <div class="hero-cols">
+      <figure class="col c1"><video class="auto" muted loop playsinline autoplay preload="auto" poster="assets/v2/h-anciano.webp" src="assets/v2/h-anciano.mp4"></video></figure>
+      <figure class="col c2"><video class="auto hero-central" muted loop playsinline autoplay preload="auto" poster="assets/v2/h-leon.webp" data-desk="assets/v2/h-leon.mp4" data-cel="assets/v2/h-leon-m.mp4"></video></figure>
+      <figure class="col c3"><video class="auto" muted loop playsinline autoplay preload="auto" poster="assets/v2/h-neon.webp" src="assets/v2/h-neon.mp4"></video></figure>
+    </div>
+    <div class="hero-sombra" aria-hidden="true"></div>
 
-      <div class="momento ativo" data-de="0" data-ate="0.3">
-        <div class="painel">
-          <p class="sobre">Temple Tattoo Studio · Mar del Plata</p>
-          <h1 class="cromo">Tu historia, en tu piel.</h1>
-        </div>
-      </div>
+    <div class="hero-meta">
+      <p>Tattoo Studio<br>Mar del Plata, AR</p>
+      <p class="hero-frase"><em>Tu historia,</em><br>en tu piel.</p>
+      <p class="der">Realismo<br>Negro y gris · Color</p>
+    </div>
 
-      <div class="momento" data-de="0.34" data-ate="0.64">
-        <div class="painel">
-          <p class="titulo-momento">Donde las ideas se convierten en <em class="gotica">tinta</em>.</p>
-          <p>Realismo en negro y gris y color con contraste fuerte, dibujado a medida para cada cuerpo.</p>
-        </div>
-      </div>
+    <h1 class="wordmark" aria-label="Temple"><span>T</span><span>E</span><span>M</span><span>P</span><span>L</span><span>E</span></h1>
+  </section>
 
-      <div class="momento" data-de="0.7" data-ate="1">
-        <div class="painel">
-          <p class="titulo-momento cromo">Lo real está plasmado en tu piel.</p>
-          <p>Contanos tu idea por mensaje privado y armamos tu pieza.</p>
-          <a class="btn dm" href="#" target="_blank" rel="noopener">Escribinos por privado</a>
-        </div>
-      </div>
-
-      <p class="desliza" aria-hidden="true">Deslizá</p>
+  <!-- 01 MANIFIESTO -->
+  <section class="manifiesto">
+    <p class="label"><span>(01)</span> Manifiesto</p>
+    <p class="manif-texto split">
+      Donde las ideas
+      <span class="pill"><video class="auto" muted loop playsinline preload="none" data-src="assets/v2/p-tintas.mp4"></video></span>
+      se convierten en <em>tinta.</em> Retratos, mangas completas
+      <span class="pill"><video class="auto" muted loop playsinline preload="none" data-src="assets/v2/p-h-leon.mp4"></video></span>
+      y cover-ups hechos a mano por Ivan Ortiz
+      <span class="pill"><video class="auto" muted loop playsinline preload="none" data-src="assets/v2/p-stencil.mp4"></video></span>
+      en Mar del Plata.
+    </p>
+    <div class="manif-pie">
+      <span>Realismo</span><span>Negro y gris</span><span>Color</span><span>Cover-up</span>
     </div>
   </section>
 
-  <!-- 01 Estudio -->
-  <section class="secao estudio" id="estudio">
-    <div class="painel texto revelar">
-      <span class="num">01 — El estudio</span>
-      <h2 class="cromo">Un templo para el realismo</h2>
-      <p>Temple es el estudio de <strong>Ivan Ortiz</strong> en Mar del Plata. Retratos, mangas completas y piezas grandes en negro y gris, y color que se ve desde lejos.</p>
-      <p>Cada diseño se dibuja para la zona donde va a vivir: sigue la forma del brazo, del hombro o de la pierna, para que la pieza se mueva con vos.</p>
-      <dl class="datos">
-        <div><dt>Artista</dt><dd>Ivan Ortiz</dd></div>
-        <div><dt>Ciudad</dt><dd>Mar del Plata</dd></div>
-        <div><dt>Turnos</dt><dd>Por mensaje privado</dd></div>
-      </dl>
-    </div>
-    <div class="arte arte--direita" aria-hidden="true">
-      <video class="auto" muted loop playsinline preload="none" poster="assets/img/estudio.webp" data-src="assets/video/estudio.mp4"></video>
+  <!-- 02 TRABAJOS -->
+  <section class="obras" id="trabajos">
+    <div class="obras-pin">
+      <div class="obras-cab">
+        <p class="label"><span>(02)</span> Trabajos seleccionados</p>
+        <h2>Piel <em>trabajada</em></h2>
+        <p class="obras-cont"><b class="obras-actual">01</b> / <span class="obras-total">15</span></p>
+      </div>
+      <div class="obras-track">
+        <article class="obra" data-v="leon" tabindex="0"><div class="obra-media"></div><div class="obra-info"><span>01</span><h3>León y fénix</h3><p>Color · Manga</p></div></article>
+        <article class="obra" data-v="mujer-manga" tabindex="0"><div class="obra-media"></div><div class="obra-info"><span>02</span><h3>Retrato</h3><p>Negro y gris · Manga completa</p></div></article>
+        <article class="obra" data-v="anciano" tabindex="0"><div class="obra-media"></div><div class="obra-info"><span>03</span><h3>El anciano</h3><p>Negro y gris · Antebrazo</p></div></article>
+        <article class="obra" data-v="neon" tabindex="0"><div class="obra-media"></div><div class="obra-info"><span>04</span><h3>Calavera neón</h3><p>Color</p></div></article>
+        <article class="obra" data-v="jesus" tabindex="0"><div class="obra-media"></div><div class="obra-info"><span>05</span><h3>Manga religiosa</h3><p>Negro y gris · Manga</p></div></article>
+        <article class="obra" data-v="freddy" tabindex="0"><div class="obra-media"></div><div class="obra-info"><span>06</span><h3>Freddy Krueger</h3><p>Negro y gris</p></div></article>
+        <article class="obra" data-v="vibora" tabindex="0"><div class="obra-media"></div><div class="obra-info"><span>07</span><h3>Calavera y víbora</h3><p>Color · Antebrazo</p></div></article>
+        <article class="obra" data-v="cover-up" tabindex="0"><div class="obra-media"></div><div class="obra-info"><span>08</span><h3>Cover-up</h3><p>Negro y gris · Retrato</p></div></article>
+        <article class="obra" data-v="messi" tabindex="0"><div class="obra-media"></div><div class="obra-info"><span>09</span><h3>Campeón del mundo</h3><p>Negro y gris · Retrato</p></div></article>
+        <article class="obra" data-v="retrato-flores" tabindex="0"><div class="obra-media"></div><div class="obra-info"><span>10</span><h3>Retrato con flores</h3><p>Negro y gris · Pierna</p></div></article>
+        <article class="obra" data-v="craneo-fuego" tabindex="0"><div class="obra-media"></div><div class="obra-info"><span>11</span><h3>Calavera en llamas</h3><p>Color</p></div></article>
+        <article class="obra" data-v="jefe" tabindex="0"><div class="obra-media"></div><div class="obra-info"><span>12</span><h3>Jefe nativo</h3><p>Negro y gris</p></div></article>
+        <article class="obra" data-v="rosa" tabindex="0"><div class="obra-media"></div><div class="obra-info"><span>13</span><h3>Retrato y rosa</h3><p>Negro y gris · Antebrazo</p></div></article>
+        <article class="obra" data-v="mujer-hombro" tabindex="0"><div class="obra-media"></div><div class="obra-info"><span>14</span><h3>Mirada</h3><p>Negro y gris · Hombro</p></div></article>
+        <article class="obra" data-v="guerrero" tabindex="0"><div class="obra-media"></div><div class="obra-info"><span>15</span><h3>Guerrero</h3><p>Negro y gris · Antebrazo</p></div></article>
+        <a class="obra obra-fin" href="#" target="_blank" rel="noopener" data-ig="artista" data-cursor="IG">
+          <span>Más trabajos en</span><strong>@ivanortiz.art</strong><i>↗</i>
+        </a>
+      </div>
+      <div class="obras-barra" aria-hidden="true"><i></i></div>
     </div>
   </section>
 
-  <!-- 02 Trabajos -->
-  <section class="secao trabajos" id="trabajos">
-    <div class="trabajos-cab revelar">
-      <div class="painel">
-        <span class="num">02 — Trabajos</span>
-        <h2 class="cromo">Piel trabajada</h2>
-        <p>Piezas reales del estudio. Tocá una para verla en grande.</p>
-      </div>
-      <div class="filtros" role="tablist" aria-label="Filtrar por estilo">
-        <button class="filtro ativo" data-filtro="todos" role="tab" aria-selected="true">Todos</button>
-        <button class="filtro" data-filtro="ng" role="tab" aria-selected="false">Negro y gris</button>
-        <button class="filtro" data-filtro="color" role="tab" aria-selected="false">Color</button>
-      </div>
+  <!-- CINTA -->
+  <div class="cinta" aria-hidden="true">
+    <div class="cinta-in">
+      <span>Realismo</span><b>✦</b><span><em>Negro y gris</em></span><b>✦</b><span>Color</span><b>✦</b><span><em>Cover-up</em></span><b>✦</b>
+      <span>Realismo</span><b>✦</b><span><em>Negro y gris</em></span><b>✦</b><span>Color</span><b>✦</b><span><em>Cover-up</em></span><b>✦</b>
     </div>
+  </div>
 
-    <div class="grilla">
-      <button class="obra alta" data-estilo="color" data-video="leon"><span>León y fénix · manga</span></button>
-      <button class="obra" data-estilo="ng" data-video="mujer-manga"><span>Retrato · manga completa</span></button>
-      <button class="obra" data-estilo="ng" data-video="anciano"><span>Retrato · anciano</span></button>
-      <button class="obra" data-estilo="color" data-video="neon"><span>Calavera neón</span></button>
-      <button class="obra alta" data-estilo="ng" data-video="jesus"><span>Manga religiosa</span></button>
-      <button class="obra" data-estilo="ng" data-video="freddy"><span>Freddy Krueger</span></button>
-      <button class="obra" data-estilo="color" data-video="vibora"><span>Calavera y víbora · del stencil al final</span></button>
-      <button class="obra" data-estilo="ng" data-video="cover-up"><span>Cover-up · retrato</span></button>
-      <button class="obra" data-estilo="ng" data-video="messi"><span>Messi · campeón del mundo</span></button>
-      <button class="obra alta" data-estilo="ng" data-video="retrato-flores"><span>Retrato con flores · pierna</span></button>
-      <button class="obra" data-estilo="color" data-video="craneo-fuego"><span>Calavera en llamas</span></button>
-      <button class="obra" data-estilo="ng" data-video="jefe"><span>Jefe nativo</span></button>
-      <button class="obra" data-estilo="ng" data-video="rosa"><span>Retrato y rosa</span></button>
-      <button class="obra" data-estilo="ng" data-video="mujer-hombro"><span>Retrato · hombro</span></button>
-      <button class="obra" data-estilo="ng" data-video="guerrero"><span>Guerrero · antebrazo</span></button>
+  <!-- 03 ARTISTA -->
+  <section class="artista" id="artista">
+    <figure class="art-media"><video class="auto" muted loop playsinline preload="none" poster="assets/v2/ivan.webp" data-src="assets/v2/ivan.mp4"></video></figure>
+    <div class="art-txt">
+      <p class="label"><span>(03)</span> El artista</p>
+      <h2>Ivan <em>Ortiz</em></h2>
+      <p class="art-lead">Temple es su estudio en Mar del Plata. Trabaja el realismo en negro y gris y en color, con piezas grandes que se diseñan para la zona del cuerpo donde van a vivir.</p>
+      <p>Cada pieza arranca en una conversación: qué querés contar, dónde, qué tamaño. Después viene el dibujo, el stencil y recién ahí la máquina.</p>
+      <blockquote>«Lo real está plasmado en tu piel.»</blockquote>
+      <a class="link-flecha" href="#" target="_blank" rel="noopener" data-ig="artista" data-cursor="IG">@ivanortiz.art <i>↗</i></a>
     </div>
-
-    <p class="mais revelar"><a class="link-ig artista" href="#" target="_blank" rel="noopener">Más trabajos en <strong>@ivanortiz.art</strong></a></p>
+    <figure class="art-mini"><video class="auto" muted loop playsinline preload="none" poster="assets/v2/tintas.webp" data-src="assets/v2/tintas.mp4"></video></figure>
   </section>
 
-  <!-- 03 Estilos -->
-  <section class="secao estilos" id="estilos">
-    <div class="painel estilos-cab revelar">
-      <span class="num">03 — Estilos</span>
-      <h2 class="cromo">Cómo trabajamos la tinta</h2>
+  <!-- 04 ESTILOS -->
+  <section class="estilos" id="estilos">
+    <div class="est-cab">
+      <p class="label"><span>(04)</span> Estilos</p>
+      <h2>Cómo se trabaja <em>la tinta</em></h2>
     </div>
-    <div class="estilos-fila">
-      <article class="estilo revelar">
-        <video class="auto" muted loop playsinline preload="none" poster="assets/img/anciano.webp" data-src="assets/video/anciano.mp4" aria-hidden="true"></video>
-        <div class="painel">
-          <h3>Negro y gris</h3>
-          <p>Sombras suaves, piel que respira entre los tonos y retratos con detalle de foto: arrugas, mirada, textura.</p>
-        </div>
+    <div class="acordeon">
+      <article class="est activo" tabindex="0">
+        <video class="auto" muted loop playsinline preload="none" poster="assets/v2/w-anciano.webp" data-src="assets/v2/w-anciano.mp4"></video>
+        <div class="est-txt"><span>I</span><h3>Negro y gris</h3><p>Sombras suaves, piel que respira entre los tonos y retratos con detalle de foto: arrugas, mirada, textura.</p></div>
       </article>
-      <article class="estilo revelar">
-        <video class="auto" muted loop playsinline preload="none" poster="assets/img/neon.webp" data-src="assets/video/neon.mp4" aria-hidden="true"></video>
-        <div class="painel">
-          <h3>Color</h3>
-          <p>Naranjas que queman, violetas y rosas de neón. Saturación pareja y contraste fuerte para que la pieza se lea de lejos.</p>
-        </div>
+      <article class="est" tabindex="0">
+        <video class="auto" muted loop playsinline preload="none" poster="assets/v2/w-neon.webp" data-src="assets/v2/w-neon.mp4"></video>
+        <div class="est-txt"><span>II</span><h3>Color</h3><p>Naranjas que queman, violetas y rosas de neón. Saturación pareja y contraste fuerte para que la pieza se lea de lejos.</p></div>
       </article>
-      <article class="estilo revelar">
-        <video class="auto" muted loop playsinline preload="none" poster="assets/img/cover-up.webp" data-src="assets/video/cover-up.mp4" aria-hidden="true"></video>
-        <div class="painel">
-          <h3>Cover-up</h3>
-          <p>Ese tatuaje viejo que ya no te representa puede quedar debajo de una pieza nueva. Mandanos una foto de lo que tenés y lo vemos.</p>
-        </div>
+      <article class="est" tabindex="0">
+        <video class="auto" muted loop playsinline preload="none" poster="assets/v2/w-cover-up.webp" data-src="assets/v2/w-cover-up.mp4"></video>
+        <div class="est-txt"><span>III</span><h3>Cover-up</h3><p>Ese tatuaje viejo que ya no te representa puede quedar debajo de una pieza nueva. Mandanos una foto y lo vemos.</p></div>
       </article>
     </div>
   </section>
 
-  <!-- 04 Proceso -->
-  <section class="secao proceso" id="proceso">
-    <div class="arte arte--esquerda" aria-hidden="true">
-      <img src="assets/img/stencil.webp" alt="" loading="lazy">
-    </div>
-    <div class="painel texto revelar">
-      <span class="num">04 — Proceso</span>
-      <h2 class="cromo">De la idea a la <span class="gotica">tinta</span></h2>
-      <ol class="pasos">
-        <li><b>Escribinos por privado</b><span>Contanos la idea, la zona del cuerpo y el tamaño aproximado. Si tenés referencias, mandalas.</span></li>
-        <li><b>Diseño</b><span>Se dibuja tu pieza para esa zona y esa idea, no una plantilla copiada.</span></li>
-        <li><b>Stencil y sesión</b><span>Se pasa el stencil a la piel, se ajusta con vos mirando y recién ahí entra la máquina.</span></li>
-        <li><b>Cuidado</b><span>Te vas con las indicaciones para que cicatrice bien y la pieza se mantenga.</span></li>
-      </ol>
+  <!-- 05 PROCESO -->
+  <section class="proceso" id="proceso">
+    <div class="proc-media"><video class="auto" muted loop playsinline preload="none" poster="assets/v2/stencil.webp" data-src="assets/v2/stencil.mp4"></video></div>
+    <div class="proc-lista">
+      <p class="label"><span>(05)</span> Proceso</p>
+      <h2>De la idea<br>a la <em>tinta</em></h2>
+      <div class="paso"><span>01</span><div><h3>Escribinos por privado</h3><p>Contanos la idea, la zona del cuerpo y el tamaño aproximado. Si tenés referencias, mandalas.</p></div></div>
+      <div class="paso"><span>02</span><div><h3>Diseño</h3><p>Se dibuja tu pieza para esa zona y esa idea, no una plantilla copiada.</p></div></div>
+      <div class="paso"><span>03</span><div><h3>Stencil y sesión</h3><p>Se pasa el stencil a la piel, se ajusta con vos mirando y recién ahí entra la máquina.</p></div></div>
+      <div class="paso"><span>04</span><div><h3>Cuidado</h3><p>Te vas con las indicaciones para que cicatrice bien y la pieza se mantenga.</p></div></div>
     </div>
   </section>
 
-  <!-- 05 Contacto -->
-  <section class="secao contacto" id="contacto">
-    <div class="contacto-fondo" aria-hidden="true"><img src="assets/img/ivan.webp" alt="" loading="lazy"></div>
-    <div class="painel texto revelar">
-      <img class="contacto-logo" src="assets/logo-256.png" alt="Temple Tattoo Studio" width="120" height="120" loading="lazy">
-      <span class="num">05 — Contacto</span>
-      <h2 class="cromo">La dirección, por privado</h2>
-      <p>Estamos en Mar del Plata. Escribinos por Instagram con tu idea y te pasamos la dirección del estudio y los turnos disponibles.</p>
-      <a class="btn dm" href="#" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.2.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 4.7a5.1 5.1 0 1 0 0 10.2 5.1 5.1 0 0 0 0-10.2zm0 8.4a3.3 3.3 0 1 1 0-6.6 3.3 3.3 0 0 1 0 6.6zm5.3-9.8a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4z"/></svg>
-        Escribir a @templetattoo.estudio
-      </a>
-      <p class="mini"><a class="link-ig perfil" href="#" target="_blank" rel="noopener">Ver el perfil del estudio</a> · <a class="link-ig artista" href="#" target="_blank" rel="noopener">@ivanortiz.art</a></p>
+  <!-- LO REAL (video dentro de las letras) -->
+  <section class="real" aria-label="Lo real está plasmado en tu piel">
+    <div class="real-pin">
+      <video class="auto real-vid" muted loop playsinline preload="none" data-src="assets/v2/h-neon.mp4"></video>
+      <div class="real-mascara" aria-hidden="true"><span>LO</span><span>REAL</span></div>
+      <div class="real-mascara real-borde" aria-hidden="true"><span>LO</span><span>REAL</span></div>
+      <p class="real-cap">está plasmado <em>en tu piel.</em></p>
+    </div>
+  </section>
+
+  <!-- 06 CONTACTO -->
+  <section class="contacto" id="contacto">
+    <p class="label"><span>(06)</span> Contacto</p>
+    <a class="contacto-link dm" href="#" target="_blank" rel="noopener" data-cursor="DM">
+      <span class="contacto-pal">Escribinos</span>
+      <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M20 80 80 20M34 20h46v46" fill="none" stroke="currentColor" stroke-width="6"/></svg>
+    </a>
+    <div class="contacto-grid">
+      <div><h4>Dirección</h4><p>Mar del Plata. La dirección exacta te la pasamos por mensaje privado.</p></div>
+      <div><h4>Turnos</h4><p>Por DM de Instagram, con tu idea, la zona y el tamaño.</p></div>
+      <div><h4>Instagram</h4><p><a href="#" target="_blank" rel="noopener" data-ig="perfil">@templetattoo.estudio</a><br><a href="#" target="_blank" rel="noopener" data-ig="artista">@ivanortiz.art</a></p></div>
     </div>
   </section>
 
 </main>
 
 <footer class="pie">
-  <div class="painel pie-painel">
-    <img src="assets/logo-256.png" alt="" width="56" height="56" loading="lazy">
-    <div>
-      <p class="pie-nome">Temple Tattoo Studio</p>
-      <p>Mar del Plata · Ivan Ortiz · © <span data-ano>2026</span></p>
-    </div>
-    <a class="link-ig perfil" href="#" target="_blank" rel="noopener">@templetattoo.estudio</a>
-  </div>
+  <img src="assets/logo-256.png" alt="Temple Tattoo Studio" width="96" height="96" loading="lazy">
+  <p class="pie-nombre">Temple Tattoo Studio</p>
+  <p class="pie-meta"><span>Mar del Plata · Argentina</span><span>© <span data-ano>2026</span></span><a href="#inicio" class="pie-arriba">Volver arriba ↑</a></p>
 </footer>
 
-<a class="flota dm" href="#" target="_blank" rel="noopener" aria-label="Escribir por Instagram">
-  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.4 2 2 6.1 2 11.7c0 2.9 1.2 5.5 3.2 7.2.2.1.3.4.3.6l.1 1.8c0 .6.6 1 1.2.7l2-.9c.2-.1.4-.1.6-.1.9.3 1.8.4 2.7.4 5.6 0 10-4.1 10-9.7S17.6 2 12 2zm6 7.5-2.9 4.6c-.5.7-1.4.9-2.1.4l-2.3-1.7c-.2-.2-.5-.2-.7 0l-3.1 2.4c-.4.3-.9-.2-.7-.6l2.9-4.6c.5-.7 1.4-.9 2.1-.4l2.3 1.7c.2.2.5.2.7 0l3.1-2.4c.4-.3.9.2.7.6z"/></svg>
-  <span>Escribinos</span>
+<a class="flota dm" href="#" target="_blank" rel="noopener" aria-label="Escribir por Instagram" data-cursor="DM">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.2.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 4.7a5.1 5.1 0 1 0 0 10.2 5.1 5.1 0 0 0 0-10.2zm0 8.4a3.3 3.3 0 1 1 0-6.6 3.3 3.3 0 0 1 0 6.6zm5.3-9.8a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4z"/></svg>
 </a>
 
 <dialog class="visor" aria-label="Trabajo en grande">
-  <button class="visor-cerrar" aria-label="Cerrar">×</button>
+  <button class="visor-cerrar" aria-label="Cerrar">Cerrar ✕</button>
   <video muted loop playsinline></video>
-  <p class="visor-titulo"></p>
+  <div class="visor-info"><span class="visor-num"></span><h3 class="visor-tit"></h3><p class="visor-est"></p></div>
 </dialog>
 
-<script src="config.js?v=2"></script>
-<script src="app.js?v=2"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="config.js?v=5"></script>
+<script src="app.js?v=5"></script>
 </body>
 </html>

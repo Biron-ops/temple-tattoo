@@ -1,171 +1,247 @@
 (() => {
   const S = window.SITE || {};
-  const reduzir = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const celular = matchMedia("(max-width: 760px)").matches;
-
-  /* ── Links de Instagram ─────────────────────────────────────────────── */
   const ig = S.instagram || {};
-  document.querySelectorAll(".dm").forEach((a) => (a.href = `https://ig.me/m/${ig.usuario}`));
-  document.querySelectorAll(".link-ig.perfil").forEach((a) => (a.href = `https://www.instagram.com/${ig.usuario}/`));
-  document.querySelectorAll(".link-ig.artista").forEach((a) => (a.href = `https://www.instagram.com/${ig.artista}/`));
+  const $ = (s, c = document) => c.querySelector(s);
+  const $$ = (s, c = document) => [...c.querySelectorAll(s)];
+  const reduzir = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const celular = matchMedia("(max-width: 900px)").matches;
+  const temGsap = !!(window.gsap && window.ScrollTrigger);
+  document.body.classList.add("js");
 
-  /* ── Scroll que reproduce la manga ──────────────────────────────────── */
-  const cine = document.querySelector(".cine");
-  const canvas = cine && cine.querySelector(".cine-canvas");
-  if (cine && canvas && S.frames && S.frames.total) {
-    const ctx = canvas.getContext("2d");
-    const total = S.frames.total;
-    const padrao = celular ? S.frames.mobile : S.frames.desktop;
-    const src = (i) => padrao.replace("{n}", String(i + 1).padStart(4, "0"));
-    const quadros = new Array(total);
-    const momentos = [...cine.querySelectorAll(".momento")];
-    let alvo = 0, atual = 0, desenhado = -1;
+  /* ── Instagram ──────────────────────────────────────────────────────── */
+  $$(".dm").forEach((a) => (a.href = `https://ig.me/m/${ig.usuario}`));
+  $$("[data-ig=perfil]").forEach((a) => (a.href = `https://www.instagram.com/${ig.usuario}/`));
+  $$("[data-ig=artista]").forEach((a) => (a.href = `https://www.instagram.com/${ig.artista}/`));
+  $$("[data-ano]").forEach((el) => (el.textContent = new Date().getFullYear()));
 
-    const carregar = (i) => {
-      if (quadros[i]) return quadros[i];
-      const img = new Image();
-      img.decoding = "async";
-      img.src = src(i);
-      img.onload = () => { if (Math.round(atual) === i || desenhado === -1) desenhar(i, true); };
-      return (quadros[i] = img);
-    };
-    carregar(0);
-    if (!reduzir) {
-      const fila = [];
-      for (const passo of [8, 4, 2, 1]) for (let i = 0; i < total; i += passo) if (!fila.includes(i)) fila.push(i);
-      let k = 0;
-      const lote = () => { for (let n = 0; n < 6 && k < fila.length; n++) carregar(fila[k++]); if (k < fila.length) setTimeout(lote, 40); };
-      lote();
-    }
-    const pronto = (i) => quadros[i] && quadros[i].complete && quadros[i].naturalWidth;
-    const maisProximo = (i) => {
-      for (let d = 0; d < total; d++) { if (pronto(i - d)) return i - d; if (pronto(i + d)) return i + d; }
-      return -1;
-    };
-    function desenhar(i, forcar) {
-      const j = maisProximo(i);
-      if (j < 0 || (j === desenhado && !forcar)) return;
-      const img = quadros[j], cw = canvas.width, ch = canvas.height;
-      const e = Math.max(cw / img.naturalWidth, ch / img.naturalHeight);
-      const w = img.naturalWidth * e, h = img.naturalHeight * e;
-      // en escritorio, la manga queda hacia la derecha para dejar lugar al texto
-      const x = celular ? (cw - w) / 2 : Math.min(0, Math.max(cw - w, (cw - w) * 0.75));
-      ctx.drawImage(img, x, (ch - h) / 2, w, h);
-      desenhado = j;
-    }
-    const ajustar = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.round(canvas.clientWidth * dpr);
-      canvas.height = Math.round(canvas.clientHeight * dpr);
-      desenhado = -1;
-      desenhar(Math.round(atual), true);
-    };
-    const progresso = () => {
-      const r = cine.getBoundingClientRect();
-      const curso = cine.offsetHeight - innerHeight;
-      return Math.min(1, Math.max(0, -r.top / (curso || 1)));
-    };
-    const atualizarMomentos = (p) => {
-      for (const m of momentos) {
-        const de = parseFloat(m.dataset.de || 0), ate = parseFloat(m.dataset.ate || 1);
-        m.classList.toggle("ativo", p >= de && (p < ate || (ate >= 1 && p >= 1)));
-      }
-      cine.classList.toggle("andou", p > 0.02);
-    };
-    const quadro = () => {
-      alvo = progresso() * (total - 1);
-      atual += (alvo - atual) * 0.16;
-      if (Math.abs(alvo - atual) < 0.05) atual = alvo;
-      desenhar(Math.round(atual));
-      atualizarMomentos(atual / (total - 1));
-      requestAnimationFrame(quadro);
-    };
-    addEventListener("resize", ajustar);
-    ajustar();
-    if (reduzir) atualizarMomentos(0); else requestAnimationFrame(quadro);
-  }
+  /* ── Videos ─────────────────────────────────────────────────────────── */
+  const central = $(".hero-central");
+  if (central) central.src = celular ? central.dataset.cel : central.dataset.desk;
 
-  /* ── Galería: armar tarjetas ────────────────────────────────────────── */
-  const obras = [...document.querySelectorAll(".obra")];
+  const obras = $$(".obra[data-v]");
   obras.forEach((o) => {
-    const n = o.dataset.video;
-    o.style.backgroundImage = `url(assets/img/${n}.webp)`;
+    const n = o.dataset.v, m = $(".obra-media", o);
+    m.style.backgroundImage = `url(assets/v2/w-${n}.webp)`;
     const v = document.createElement("video");
-    Object.assign(v, { muted: true, loop: true, playsInline: true, preload: "none" });
-    v.setAttribute("muted", ""); v.setAttribute("playsinline", ""); v.setAttribute("aria-hidden", "true");
-    v.poster = `assets/img/${n}.webp`;
-    v.dataset.src = `assets/video/${n}.mp4`;
+    v.muted = true; v.loop = true; v.playsInline = true; v.preload = "none";
+    v.setAttribute("muted", ""); v.setAttribute("playsinline", "");
+    v.poster = `assets/v2/w-${n}.webp`; v.dataset.src = `assets/v2/w-${n}.mp4`;
     v.className = "auto";
-    o.prepend(v);
-    o.setAttribute("aria-label", `Ver en grande: ${o.textContent.trim()}`);
+    m.appendChild(v);
+    o.setAttribute("role", "button");
+    o.setAttribute("aria-label", `Ver en grande: ${$("h3", o).textContent}`);
   });
 
-  /* ── Videos que se reproducen solo cuando se ven ────────────────────── */
-  const autos = [...document.querySelectorAll("video.auto")];
   const verVideo = new IntersectionObserver((es) => es.forEach((e) => {
     const v = e.target;
     if (e.isIntersecting) {
-      if (!v.src) v.src = v.dataset.src;
-      if (!reduzir) v.play().catch(() => {});
+      if (!v.getAttribute("src") && v.dataset.src) v.src = v.dataset.src;
+      if (!reduzir || v.closest(".hero")) v.play().catch(() => {});
     } else if (!v.paused) v.pause();
-  }), { threshold: 0.35 });
-  autos.forEach((v) => verVideo.observe(v));
+  }), { threshold: 0.2, rootMargin: "0px 25% 0px 25%" });
+  $$("video.auto").forEach((v) => verVideo.observe(v));
 
-  /* ── Filtros ────────────────────────────────────────────────────────── */
-  document.querySelectorAll(".filtro").forEach((b) => b.addEventListener("click", () => {
-    document.querySelectorAll(".filtro").forEach((x) => { x.classList.toggle("ativo", x === b); x.setAttribute("aria-selected", x === b); });
-    const f = b.dataset.filtro;
-    obras.forEach((o) => o.classList.toggle("oculta", f !== "todos" && o.dataset.estilo !== f));
-  }));
+  /* ── Estilos: acordeón ──────────────────────────────────────────────── */
+  const ests = $$(".est");
+  const activar = (e) => ests.forEach((x) => x.classList.toggle("activo", x === e));
+  ests.forEach((e) => {
+    e.addEventListener("mouseenter", () => !celular && activar(e));
+    e.addEventListener("click", () => activar(e));
+    e.addEventListener("focus", () => activar(e));
+  });
 
   /* ── Visor ──────────────────────────────────────────────────────────── */
-  const visor = document.querySelector(".visor");
+  const visor = $(".visor");
   if (visor && visor.showModal) {
-    const vv = visor.querySelector("video"), tt = visor.querySelector(".visor-titulo");
-    obras.forEach((o) => o.addEventListener("click", () => {
-      vv.poster = `assets/img/${o.dataset.video}.webp`;
-      vv.src = `assets/video/${o.dataset.video}.mp4`;
-      tt.textContent = o.textContent.trim();
+    const vv = $("video", visor);
+    const abrir = (o) => {
+      vv.poster = `assets/v2/w-${o.dataset.v}.webp`;
+      vv.src = `assets/v2/w-${o.dataset.v}.mp4`;
+      $(".visor-num", visor).textContent = `${$(".obra-info span", o).textContent} / ${obras.length}`;
+      $(".visor-tit", visor).textContent = $("h3", o).textContent;
+      $(".visor-est", visor).textContent = $(".obra-info p", o).textContent;
       visor.showModal();
       vv.play().catch(() => {});
-    }));
-    const cerrar = () => { vv.pause(); vv.removeAttribute("src"); vv.load(); visor.close(); };
-    visor.querySelector(".visor-cerrar").addEventListener("click", cerrar);
+      lenis && lenis.stop();
+    };
+    obras.forEach((o) => {
+      o.addEventListener("click", () => abrir(o));
+      o.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); abrir(o); } });
+    });
+    const cerrar = () => { vv.pause(); vv.removeAttribute("src"); vv.load(); visor.close(); lenis && lenis.start(); };
+    $(".visor-cerrar", visor).addEventListener("click", cerrar);
     visor.addEventListener("click", (e) => { if (e.target === visor) cerrar(); });
     visor.addEventListener("cancel", (e) => { e.preventDefault(); cerrar(); });
   }
 
-  /* ── Parallax leve en las artes (escritorio) ───────────────────────── */
-  const artes = reduzir || celular ? [] : [...document.querySelectorAll(".arte")];
-  if (artes.length) {
-    const mover = () => {
-      for (const a of artes) {
-        const r = a.parentElement.getBoundingClientRect();
-        if (r.bottom < 0 || r.top > innerHeight) continue;
-        const c = (r.top + r.height / 2 - innerHeight / 2) / innerHeight;
-        a.style.transform = `translate3d(0, ${(c * -60).toFixed(1)}px, 0) scale(1.06)`;
-      }
-    };
-    addEventListener("scroll", () => requestAnimationFrame(mover), { passive: true });
-    mover();
+  /* ── Cursor ─────────────────────────────────────────────────────────── */
+  const cursor = $(".cursor");
+  if (cursor && matchMedia("(hover: hover) and (min-width: 901px)").matches) {
+    const txt = $(".cursor-txt", cursor);
+    let x = innerWidth / 2, y = innerHeight / 2, cx = x, cy = y;
+    addEventListener("mousemove", (e) => { x = e.clientX; y = e.clientY; cursor.classList.add("on"); });
+    document.addEventListener("mouseleave", () => cursor.classList.remove("on"));
+    const loop = () => { cx += (x - cx) * 0.2; cy += (y - cy) * 0.2; cursor.style.transform = `translate3d(${cx}px, ${cy}px, 0)`; requestAnimationFrame(loop); };
+    loop();
+    const grande = (t) => { txt.textContent = t; cursor.classList.add("grande"); };
+    const chico = () => cursor.classList.remove("grande");
+    obras.forEach((o) => { o.addEventListener("mouseenter", () => grande("Ver")); o.addEventListener("mouseleave", chico); });
+    $$("[data-cursor]").forEach((a) => { a.addEventListener("mouseenter", () => grande(a.dataset.cursor)); a.addEventListener("mouseleave", chico); });
   }
 
-  /* ── Encabezado, botón flotante, revelar y año ─────────────────────── */
-  const topo = document.querySelector(".topo");
-  const flota = document.querySelector(".flota");
-  const contacto = document.querySelector("#contacto");
-  let contactoNaTela = false;
-  const aoRolar = () => {
-    topo && topo.classList.toggle("rolou", scrollY > 40);
-    flota && flota.classList.toggle("visivel", scrollY > innerHeight * 1.2 && !contactoNaTela);
-  };
-  if (contacto) new IntersectionObserver(([e]) => { contactoNaTela = e.isIntersecting; aoRolar(); }, { threshold: 0.3 }).observe(contacto);
-  addEventListener("scroll", aoRolar, { passive: true });
-  aoRolar();
+  /* ── Botón flotante ─────────────────────────────────────────────────── */
+  const flota = $(".flota"), contacto = $("#contacto");
+  let contactoVisto = false;
+  const atualizarFlota = () => flota.classList.toggle("visible", scrollY > innerHeight * 0.9 && !contactoVisto);
+  new IntersectionObserver(([e]) => { contactoVisto = e.isIntersecting; atualizarFlota(); }, { threshold: 0.15 }).observe(contacto);
+  addEventListener("scroll", atualizarFlota, { passive: true });
 
-  const io = new IntersectionObserver((es) => es.forEach((e) => {
-    if (e.isIntersecting) { e.target.classList.add("visto"); io.unobserve(e.target); }
-  }), { threshold: 0.15 });
-  document.querySelectorAll(".revelar").forEach((el) => io.observe(el));
-  document.querySelectorAll("[data-ano]").forEach((el) => (el.textContent = new Date().getFullYear()));
+  /* ── Separar palabras del manifiesto ────────────────────────────────── */
+  const manif = $(".manif-texto");
+  const palavras = [];
+  const separar = (no) => {
+    [...no.childNodes].forEach((n) => {
+      if (n.nodeType === 3) {
+        const partes = n.textContent.split(/(\s+)/);
+        const frag = document.createDocumentFragment();
+        partes.forEach((p) => {
+          if (!p) return;
+          if (/^\s+$/.test(p)) frag.appendChild(document.createTextNode(" "));
+          else { const s = document.createElement("span"); s.className = "w"; s.textContent = p; frag.appendChild(s); palavras.push(s); }
+        });
+        n.replaceWith(frag);
+      } else if (n.nodeType === 1 && !n.classList.contains("pill")) separar(n);
+      else if (n.nodeType === 1) { n.classList.add("w"); palavras.push(n); }
+    });
+  };
+  if (manif) separar(manif);
+
+  /* ── Sin GSAP: todo visible ─────────────────────────────────────────── */
+  let lenis = null;
+  const loader = $(".loader");
+  if (!temGsap || reduzir) {
+    loader && loader.remove();
+    document.body.classList.remove("cargando");
+    palavras.forEach((p) => (p.style.opacity = 1));
+    const track = $(".obras-track");
+    if (track && !celular) { track.style.width = "auto"; track.style.overflowX = "auto"; }
+    return;
+  }
+
+  /* ── Scroll suave ───────────────────────────────────────────────────── */
+  gsap.registerPlugin(ScrollTrigger);
+  if (window.Lenis && !celular) {
+    lenis = new Lenis({ duration: 1.15, smoothWheel: true });
+    lenis.stop();
+    lenis.on("scroll", ScrollTrigger.update);
+    gsap.ticker.add((t) => lenis.raf(t * 1000));
+    gsap.ticker.lagSmoothing(0);
+  }
+  $$('a[href^="#"]').forEach((a) => a.addEventListener("click", (e) => {
+    const alvo = a.getAttribute("href");
+    const el = alvo === "#inicio" ? 0 : $(alvo);
+    if (el === null) return;
+    e.preventDefault();
+    if (lenis) lenis.scrollTo(el, { duration: 1.6 });
+    else (el === 0 ? scrollTo({ top: 0, behavior: "smooth" }) : el.scrollIntoView({ behavior: "smooth" }));
+  }));
+
+  /* ── Carga + entrada ────────────────────────────────────────────────── */
+  const num = $(".loader-num"), barra = $(".loader-barra");
+  const letras = $$(".wordmark span");
+  gsap.set(letras, { yPercent: 105 });
+  gsap.set(".col", { scale: 1.18, filter: "brightness(.3)" });
+  gsap.set([".hero-meta > *", ".nav"], { opacity: 0, y: 20 });
+
+  const contador = { v: 0 };
+  let pronto = false;
+  const heroVids = $$(".hero video");
+  let carregados = 0;
+  const marcar = () => { carregados++; if (carregados >= heroVids.length) pronto = true; };
+  heroVids.forEach((v) => (v.readyState >= 3 ? marcar() : v.addEventListener("canplay", marcar, { once: true })));
+  setTimeout(() => (pronto = true), 4500);
+
+  const subir = gsap.to(contador, {
+    v: 86, duration: 1.6, ease: "power2.out",
+    onUpdate: () => { num.textContent = String(Math.round(contador.v)).padStart(3, "0"); gsap.set(barra, { scaleX: contador.v / 100 }); },
+    onComplete: () => esperar(),
+  });
+  const esperar = () => (pronto ? terminar() : setTimeout(esperar, 120));
+  const terminar = () => {
+    const tl = gsap.timeline();
+    tl.to(contador, { v: 100, duration: .45, ease: "power1.inOut", onUpdate: () => { num.textContent = String(Math.round(contador.v)).padStart(3, "0"); gsap.set(barra, { scaleX: contador.v / 100 }); } })
+      .to(".loader-logo, .loader-pie", { opacity: 0, y: -20, duration: .5, ease: "power2.in" })
+      .to(loader, { clipPath: "inset(0 0 100% 0)", duration: 1.1, ease: "expo.inOut" }, "-=.1")
+      .to(".col", { scale: 1, filter: "brightness(1)", duration: 1.8, ease: "expo.out", stagger: .08 }, "-=.7")
+      .to(letras, { yPercent: 0, duration: 1.4, ease: "expo.out", stagger: .06 }, "-=1.6")
+      .to([".nav", ".hero-meta > *"], { opacity: 1, y: 0, duration: 1, ease: "power3.out", stagger: .08 }, "-=1")
+      .add(() => {
+        loader.remove();
+        document.body.classList.remove("cargando");
+        lenis && lenis.start();
+        gsap.set(".col", { clearProps: "filter" });
+        ScrollTrigger.refresh();
+      }, "-=1.2");
+  };
+  void subir;
+
+  /* ── Héroe al hacer scroll ──────────────────────────────────────────── */
+  const heroST = { trigger: ".hero", start: "top top", end: "bottom top", scrub: true };
+  gsap.to(".c1", { yPercent: -10, ease: "none", scrollTrigger: heroST });
+  gsap.to(".c2", { yPercent: 8, ease: "none", scrollTrigger: heroST });
+  gsap.to(".c3", { yPercent: -16, ease: "none", scrollTrigger: heroST });
+  gsap.to(".wordmark", { yPercent: 38, ease: "none", scrollTrigger: heroST });
+  gsap.to(".hero-meta", { opacity: 0, y: -60, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "45% top", scrub: true } });
+
+  /* ── Manifiesto ─────────────────────────────────────────────────────── */
+  gsap.to(palavras, {
+    opacity: 1, stagger: 0.12, ease: "none",
+    scrollTrigger: { trigger: manif, start: "top 78%", end: "bottom 50%", scrub: true },
+  });
+
+  /* ── Entradas genéricas ─────────────────────────────────────────────── */
+  $$(".label, .obras-cab h2, .obras-cont, .art-txt > *, .est-cab h2, .proc-lista h2, .paso, .contacto-grid > div, .manif-pie span, .pie > *").forEach((el) => {
+    gsap.from(el, { y: 50, opacity: 0, duration: 1.2, ease: "expo.out", scrollTrigger: { trigger: el, start: "top 90%" } });
+  });
+  gsap.from(".contacto-pal", { yPercent: 100, duration: 1.5, ease: "expo.out", scrollTrigger: { trigger: ".contacto-link", start: "top 85%" } });
+  gsap.from(".contacto-link svg", { scale: 0, rotate: -90, duration: 1.4, ease: "expo.out", scrollTrigger: { trigger: ".contacto-link", start: "top 85%" } });
+
+  /* ── Trabajos: recorrido horizontal ─────────────────────────────────── */
+  const track = $(".obras-track"), actual = $(".obras-actual"), barraO = $(".obras-barra i");
+  const totalObras = obras.length;
+  $(".obras-total").textContent = String(totalObras).padStart(2, "0");
+  const setActual = (p) => (actual.textContent = String(Math.min(totalObras, Math.floor(p * totalObras) + 1)).padStart(2, "0"));
+  ScrollTrigger.matchMedia({
+    "(min-width: 901px)": () => {
+      const dist = () => track.scrollWidth - innerWidth;
+      gsap.to(track, {
+        x: () => -dist(), ease: "none",
+        scrollTrigger: {
+          trigger: ".obras", pin: true, start: "top top", end: () => "+=" + dist(), scrub: 1, invalidateOnRefresh: true,
+          onUpdate: (s) => { gsap.set(barraO, { scaleX: s.progress }); setActual(s.progress); },
+        },
+      });
+      gsap.from(".obra", { y: 120, opacity: 0, duration: 1.4, ease: "expo.out", stagger: .07, scrollTrigger: { trigger: ".obras", start: "top 70%" } });
+    },
+    "(max-width: 900px)": () => {
+      const onS = () => setActual(track.scrollLeft / Math.max(1, track.scrollWidth - track.clientWidth));
+      track.addEventListener("scroll", onS, { passive: true });
+      return () => track.removeEventListener("scroll", onS);
+    },
+  });
+
+  /* ── Artista ────────────────────────────────────────────────────────── */
+  gsap.fromTo(".art-media", { clipPath: "inset(18% 12% 18% 12%)" }, { clipPath: "inset(0% 0% 0% 0%)", ease: "none", scrollTrigger: { trigger: ".artista", start: "top 85%", end: "top 20%", scrub: true } });
+  gsap.fromTo(".art-media video", { yPercent: -6 }, { yPercent: 6, ease: "none", scrollTrigger: { trigger: ".artista", start: "top bottom", end: "bottom top", scrub: true } });
+  gsap.fromTo(".art-mini", { yPercent: 40 }, { yPercent: -40, ease: "none", scrollTrigger: { trigger: ".artista", start: "top bottom", end: "bottom top", scrub: true } });
+
+  /* ── Proceso ────────────────────────────────────────────────────────── */
+  gsap.fromTo(".proc-media", { clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0 0 0% 0)", duration: 1.6, ease: "expo.inOut", scrollTrigger: { trigger: ".proceso", start: "top 75%" } });
+
+  /* ── Lo real: el texto se aleja y deja ver el video en las letras ───── */
+  gsap.fromTo(".real-mascara", { scale: 3.2 }, { scale: 1, ease: "power2.out", scrollTrigger: { trigger: ".real", start: "top top", end: "70% bottom", scrub: true } });
+  gsap.fromTo(".real-cap", { opacity: 0, y: 40 }, { opacity: 1, y: 0, ease: "none", scrollTrigger: { trigger: ".real", start: "45% bottom", end: "75% bottom", scrub: true } });
+
+  addEventListener("load", () => ScrollTrigger.refresh());
+  document.fonts && document.fonts.ready.then(() => ScrollTrigger.refresh());
 })();
